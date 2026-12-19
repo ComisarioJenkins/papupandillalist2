@@ -81,8 +81,18 @@ impl Render for TopLevelNavigationBarItem {
                 ul.nav-hover-dropdown {
                     @for sub_item in &self.sub_levels {
                         li {
+                            a.white.hover href = [sub_item.link] { (sub_item.content)}
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 impl Render for NavigationBar {
     fn render(&self) -> Markup {
+        let _ = self.logo_path;
         html! {
             header {
                 nav.center.collapse.underlined.see-through {
@@ -103,20 +113,6 @@ impl Render for NavigationBar {
                             span{}
                             span{}
                             span{}
-                        }
-                    }
-                    div.nav-drop-down {
-                        @for item in &self.items {
-                            (item)
-                        }
-                    }
-                }
-                div {} // artificial spacing
-            }
-        }
-    }
-}
-
                         }
                     }
                     div.nav-drop-down {
