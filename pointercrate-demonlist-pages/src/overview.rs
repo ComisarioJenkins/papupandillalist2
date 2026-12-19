@@ -153,7 +153,7 @@ impl OverviewPage {
                  div.flex.demon-info style = "align-items: center" {
                      div.demon-byline {
                          h2 style = "text-align: left; margin-bottom: 0px" {
-                             a href = {"/demonlist/permalink/" (demon.base.id) "/"} {
+                             a href = {"/demonlist/" (demon.base.position) "/"} {
                                  "#" (demon.base.position) (PreEscaped(" &#8211; ")) (demon.base.name)
                              }
                          }
