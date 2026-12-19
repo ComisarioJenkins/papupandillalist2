@@ -43,7 +43,7 @@ fn dropdowns(all_demons: &[&Demon], current: Option<&Demon>) -> Markup {
         }
     }
 }
-
+a href = {"/demonlist/" (demon.base.position) "/"} {
 fn dropdown(section: &ListSection, demons: &[&Demon], current: Option<&Demon>) -> Markup {
     let format = |demon: &Demon| -> Markup {
         html! {
