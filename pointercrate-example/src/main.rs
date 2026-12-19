@@ -114,7 +114,10 @@ async fn rocket() -> _ {
     let rocket = pointercrate_demonlist_api::setup(rocket);
 
     let rocket = pointercrate_user_api::setup(rocket);
-
+    
+    let rocket = pointercrate_demonlist_pages::setup(rocket);
+    
+    let rocket = pointercrate_user_pages::setup(rocket);
     rocket
         .mount("/static/core", FileServer::new("pointercrate-core-pages/static"))
         .mount("/static/demonlist", FileServer::new("pointercrate-demonlist-pages/static"))
