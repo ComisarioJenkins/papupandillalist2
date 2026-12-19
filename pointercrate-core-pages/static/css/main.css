@@ -298,3 +298,36 @@ nav ul ul a:hover,
     background-color: #2f2f2f !important;
     color: #64b5f6 !important;
 }
+.selection-list,
+.selection-list ul,
+.selection-list li,
+#player-list,
+#player-list li,
+div[class*="selection"] ul,
+div[class*="selection"] li {
+    background-color: #181818 !important;
+    color: #e0e0e0 !important;
+    border-color: #333333 !important;
+}
+
+
+.selection-list li:nth-child(even),
+#player-list li:nth-child(even) {
+    background-color: #202020 !important;
+}
+
+.selection-list li:hover,
+.selection-list li.active,
+.selection-list li.selected,
+#player-list li:hover,
+#player-list li.active {
+    background-color: #2d2d2d !important;
+    color: #64b5f6 !important;
+}
+
+
+.selection-list li span,
+.selection-list li i,
+.selection-list li b {
+    color: inherit !important;
+}
