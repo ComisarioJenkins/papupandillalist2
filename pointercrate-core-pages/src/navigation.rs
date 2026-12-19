@@ -81,23 +81,14 @@ impl Render for TopLevelNavigationBarItem {
                 ul.nav-hover-dropdown {
                     @for sub_item in &self.sub_levels {
                         li {
-                            a.white.hover href = [sub_item.link] { (sub_item.content)}
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 impl Render for NavigationBar {
     fn render(&self) -> Markup {
         html! {
             header {
                 nav.center.collapse.underlined.see-through {
-                    div.nav-icon.nav-nohide style = "margin-right: auto" {
-                        a href = "/" aria-label = "Go to homepage" {
-                            img src = (self.logo_path) style="height:15px" alt="Logo";
+                    div.nav-icon.nav-nohide style = "margin-right: auto; display: flex; align-items: center;" {
+                        a href = "/" aria-label = "Go to homepage" style = "font-weight: bold; font-size: 1.2rem; text-decoration: none; color: inherit; white-space: nowrap;" {
+                            "Papupandilla List"
                         }
                     }
                     @for item in &self.items {
@@ -112,6 +103,20 @@ impl Render for NavigationBar {
                             span{}
                             span{}
                             span{}
+                        }
+                    }
+                    div.nav-drop-down {
+                        @for item in &self.items {
+                            (item)
+                        }
+                    }
+                }
+                div {} // artificial spacing
+            }
+        }
+    }
+}
+
                         }
                     }
                     div.nav-drop-down {
