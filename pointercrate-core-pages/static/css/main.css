@@ -149,3 +149,66 @@ nav a,
 header a {
     color: inherit;
 }
+/* =========================================
+   CORRECCIONES BARRA SUPERIOR Y TÍTULOS
+   ========================================= */
+
+/* 1. Barra superior principal (Navbar) */
+header,
+nav,
+header nav,
+.nav-wrapper {
+    background-color: #181818 !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #333333 !important;
+}
+
+/* Texto de "Papupandilla List" y enlaces del menú en blanco */
+header a,
+nav a,
+header .logo,
+header .logo a,
+nav .brand-logo,
+nav ul li a,
+.dropdown-trigger {
+    color: #ffffff !important;
+}
+
+/* 2. Sub-barra de pestañas (Main List, Extended List, Legacy List) */
+.tabs,
+.tab-bar,
+div[class*="tab"],
+main > nav,
+main > div:first-child {
+    background-color: #1e1e1e !important;
+    border-bottom: 1px solid #333333 !important;
+}
+
+.tabs a,
+.tab-bar a,
+div[class*="tab"] a {
+    color: #e0e0e0 !important;
+}
+
+.tabs a:hover,
+.tab-bar a:hover,
+.tabs a.active,
+.tab-bar a.active {
+    color: #64b5f6 !important;
+    background-color: #252525 !important;
+}
+
+/* 3. Títulos de los niveles (#2 - Cataclysm, #3 - Nine Circles, etc.) */
+.panel h2,
+.panel h2 a,
+section h2,
+section h2 a,
+.demon-title,
+.demon-title a {
+    color: #ffffff !important;
+}
+
+.panel h2 a:hover,
+section h2 a:hover {
+    color: #64b5f6 !important;
+}
