@@ -31,4 +31,4 @@ ENV ROCKET_ADDRESS=0.0.0.0
 ENV ROCKET_PORT=8000
 EXPOSE 8000
 
-CMD ["sh", "-c", "echo \"${SECRET_KEY:-clave-secreta-aleatoria-12345}\" > .secret && ./server"]
+CMD ["sh", "-c", "touch .env && echo \"${SECRET_KEY:-clave-secreta-aleatoria-12345}\" > .secret && ./server"]
