@@ -59,7 +59,7 @@ impl GeolocationProvider for IpWhoIsGeolocationProvider {
 
         let remote_ip: IpAddr = req.guard().await.succeeded()?;
 
-        let resp = reqwest::get(format!("https://ipwho.is{}", remote_ip)).await.ok()?;
+        let resp = reqwest::get(format!("https://ipwho.is/{}", remote_ip)).await.ok()?;
 
         let data: IpWhoIsResponse = resp.json().await.ok()?;
 
