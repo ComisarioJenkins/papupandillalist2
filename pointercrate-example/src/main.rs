@@ -172,42 +172,19 @@ async fn rocket() -> _ {
     // Register all the endpoints related to the user account system to our server
     let rocket = pointercrate_user_api::setup(rocket);
 
-    // Let rocket serve static files (e.g. CSS, JavaScript, images, etc.). In a
-    // production environment, you will not want rocket to be responsible for this
-    // and instead use a web server such as nginx as a reverse proxy to serve your
-    // static files.
-
-    rocket
-        .mount("/static/core", FileServer::new("pointercrate-core-pages/static"))
-        .mount("/static/demonlist", FileServer::new("pointercrate-demonlist-pages/static"))
-        .mount("/static/user", FileServer::new("pointercrate-user-pages/static"))
-        .mount("/static/example", FileServer::new("pointercrate-example/static"))
-}
-
-/// Constructs a [`PageConfiguration`] for your site.
-///
-/// A `PageConfiguration` object is a description of your websites general
-/// look-and-feel. It defines the navigation bar and footer layouts (e.g. what
-/// links to include) and various metadata without you needing to worry (much)
-/// about styling and layout.
-fn page_configuration() -> PageConfiguration {
-    // Define a navigation bar with only two items, a link to the user account page,
-    // and a link to your demonlist.
-    let nav_bar = NavigationBar::new("/static/images/path/to/your/logo.png")
+   fn page_configuration() -> PageConfiguration {
+    // Cambiá "/static/example/images/logo.png" por una URL directa de tu logo
+    // o subí tu imagen a pointercrate-example/static/images/logo.png
+    let nav_bar = NavigationBar::new("/static/example/images/logo.png")
         .with_item(
             TopLevelNavigationBarItem::new(
                 Some("/demonlist/"),
-                // Pointercrate uses the "maud" create as its templating engine. 
-                // It allows you to describe HTML via Rust macros that allow you to dynamically generate content using
-                // a Rust-like syntax and by interpolating and Rust variables from surrounding scopes (as long as the
-                // implement the `Render` trait). See https://maud.lambda.xyz/ for details.
                 html! {
                     span {
                         (tr("nav-demonlist"))
                     }
                 },
             )
-            // Add a drop down to the demonlist item, just like on pointercrate.com
             .with_sub_item(Some("/demonlist/statsviewer/"), html! { (tr("nav-demonlist.stats-viewer")) })
             .with_sub_item(Some("/demonlist/?submitter=true"), html! { (tr("nav-demonlist.record-submitter")) })
             .with_sub_item(Some("/demonlist/?timemachine=true"), html! { (tr("nav-demonlist.time-machine")) }),
@@ -220,17 +197,13 @@ fn page_configuration() -> PageConfiguration {
             }
         }));
 
-    // A footer consists of a copyright notice, an arbitrary amount of columns
-    // displayed below it, side-by-side, and potentially some social media links to
-    // your team
     let footer = Footer::new(html! {
-        "© Copyright <year> <Papupandilla List>"
+        "© Copyright 2026 Papupandilla List"
         br;
         "All rights reserved"
         br;
-        "<Papupandilla> and <Papupandilla List> are in no way affiliated with RobTopGamesAB ® or pointercrate.com"
+        "Papupandilla and Papupandilla List are in no way affiliated with RobTopGamesAB ® or pointercrate.com"
     })
-    // Add a column with links for various list-related highlights
     .with_column(FooterColumn::LinkList {
         heading: tr("footer-demonlist"),
         links: vec![
@@ -245,13 +218,9 @@ fn page_configuration() -> PageConfiguration {
             ),
         ],
     })
-    // Some links to social media, for example your twitter
     .with_link("https://twitter.com/stadust1971", tr("footer-tweet.developer"));
 
-    // Stitching it all together into a page configuration
-    PageConfiguration::new("<Papupandilla List>", nav_bar, footer)
-        // Used for the HTML "author" meta tag
-        .author("your name")
-        // Used for the HTML "keywords" meta tag
-        .keywords("Your SEO keywords here")
+    PageConfiguration::new("Papupandilla List", nav_bar, footer)
+        .author("ComisarioJenkins")
+        .keywords("Geometry Dash, Demonlist, Papupandilla List")
 }
