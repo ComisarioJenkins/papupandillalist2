@@ -84,9 +84,6 @@ input {
   height: calc(90px + 0.6em); /* fixed header height*/
   margin-top: calc(-90px - 0.6em); /* negative fixed header height */
 }
-/* =========================================
-   MODO OSCURO PERMANENTE - POINTERCRATE
-   ========================================= */
 
 html,
 body {
@@ -94,7 +91,6 @@ body {
     color: #e0e0e0 !important;
 }
 
-/* Tarjetas, paneles, contenedores y secciones */
 .panel,
 .card,
 .surface,
@@ -106,7 +102,7 @@ aside,
     border-color: #333333 !important;
 }
 
-/* Tablas (Stats Viewer, Records, Listados) */
+
 table,
 thead,
 tbody,
@@ -125,7 +121,7 @@ tr:hover td {
     background-color: #2d2d2d !important;
 }
 
-/* Formularios e inputs (Login, Submit Record, Panel de Admin) */
+
 input,
 select,
 textarea,
@@ -144,16 +140,11 @@ a:hover {
     color: #90caf9;
 }
 
-/* Mantiene el texto blanco/original en la barra de navegación superior */
 nav a,
 header a {
     color: inherit;
 }
-/* =========================================
-   CORRECCIONES BARRA SUPERIOR Y TÍTULOS
-   ========================================= */
 
-/* 1. Barra superior principal (Navbar) */
 header,
 nav,
 header nav,
@@ -163,7 +154,7 @@ header nav,
     border-bottom: 1px solid #333333 !important;
 }
 
-/* Texto de "Papupandilla List" y enlaces del menú en blanco */
+
 header a,
 nav a,
 header .logo,
@@ -174,7 +165,7 @@ nav ul li a,
     color: #ffffff !important;
 }
 
-/* 2. Sub-barra de pestañas (Main List, Extended List, Legacy List) */
+
 .tabs,
 .tab-bar,
 div[class*="tab"],
@@ -198,7 +189,7 @@ div[class*="tab"] a {
     background-color: #252525 !important;
 }
 
-/* 3. Títulos de los niveles (#2 - Cataclysm, #3 - Nine Circles, etc.) */
+
 .panel h2,
 .panel h2 a,
 section h2,
@@ -211,4 +202,63 @@ section h2 a,
 .panel h2 a:hover,
 section h2 a:hover {
     color: #64b5f6 !important;
+}
+
+header ul,
+header ul li,
+header div,
+nav ul,
+nav ul li,
+nav div {
+    background-color: #181818 !important;
+    color: #ffffff !important;
+}
+
+
+header ul ul,
+header ul ul li,
+nav ul ul,
+nav ul ul li,
+.dropdown-content,
+.dropdown-content li {
+    background-color: #222222 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+header ul ul li:hover,
+nav ul ul li:hover {
+    background-color: #2f2f2f !important;
+}
+
+
+#lists,
+.lists,
+#demonlist-tabs,
+main > header,
+main > section:first-of-type,
+main > div > ul,
+main > div > ul > li {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+
+#lists a,
+.lists a,
+#demonlist-tabs a,
+main > header a,
+main > div > ul > li a {
+    color: #e0e0e0 !important;
+    background-color: transparent !important;
+}
+
+#lists a:hover,
+.lists a:hover,
+#demonlist-tabs a:hover,
+main > header a:hover,
+main > div > ul > li a:hover {
+    color: #64b5f6 !important;
+    background-color: #252525 !important;
 }
