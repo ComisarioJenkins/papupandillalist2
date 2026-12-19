@@ -84,3 +84,68 @@ input {
   height: calc(90px + 0.6em); /* fixed header height*/
   margin-top: calc(-90px - 0.6em); /* negative fixed header height */
 }
+/* =========================================
+   MODO OSCURO PERMANENTE - POINTERCRATE
+   ========================================= */
+
+html,
+body {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Tarjetas, paneles, contenedores y secciones */
+.panel,
+.card,
+.surface,
+section,
+aside,
+.dropdown-menu {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+    border-color: #333333 !important;
+}
+
+/* Tablas (Stats Viewer, Records, Listados) */
+table,
+thead,
+tbody,
+th,
+td {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+    border-color: #333333 !important;
+}
+
+tr:nth-child(even) td {
+    background-color: #252525 !important;
+}
+
+tr:hover td {
+    background-color: #2d2d2d !important;
+}
+
+/* Formularios e inputs (Login, Submit Record, Panel de Admin) */
+input,
+select,
+textarea,
+button.white {
+    background-color: #252525 !important;
+    color: #ffffff !important;
+    border: 1px solid #444444 !important;
+}
+
+/* Enlaces */
+a {
+    color: #64b5f6;
+}
+
+a:hover {
+    color: #90caf9;
+}
+
+/* Mantiene el texto blanco/original en la barra de navegación superior */
+nav a,
+header a {
+    color: inherit;
+}
