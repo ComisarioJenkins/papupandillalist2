@@ -43,11 +43,10 @@ fn dropdowns(all_demons: &[&Demon], current: Option<&Demon>) -> Markup {
         }
     }
 }
-a href = {"/demonlist/" (demon.base.position) "/"} {
 fn dropdown(section: &ListSection, demons: &[&Demon], current: Option<&Demon>) -> Markup {
     let format = |demon: &Demon| -> Markup {
         html! {
-            a href = {"/demonlist/permalink/" (demon.base.id) "/"} {
+            a href = {"/demonlist/" (demon.base.position) "/"} {
                 @if section.numbered {
                     {"#" (demon.base.position) " - " (demon.base.name)}
                     br ;
