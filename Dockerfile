@@ -21,9 +21,11 @@ RUN apt-get update && apt-get install -y ca-certificates libssl3 libpq5 && rm -r
 
 WORKDIR /app
 COPY --from=builder /app/target/release/pointercrate-example /app/pointercrate-example
+COPY --from=builder /app/pointercrate-example/static /app/pointercrate-example/static
 COPY --from=builder /app/pointercrate-core-pages/static /app/pointercrate-core-pages/static
 COPY --from=builder /app/pointercrate-user-pages/static /app/pointercrate-user-pages/static
 COPY --from=builder /app/pointercrate-demonlist-pages/static /app/pointercrate-demonlist-pages/static
+
 
 # Configuración de red para Koyeb y creación del archivo .secret
 ENV ROCKET_ADDRESS=0.0.0.0
