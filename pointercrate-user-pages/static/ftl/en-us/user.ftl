@@ -54,7 +54,7 @@ register-oauth = Pick your username:
 ## Users tab
 users = Users
 
-user-viewer = Pointercrate Account Manager
+user-viewer = Papupandilla Account Manager
     .welcome = Click on a user on the left to get started!
     .delete-user = Delete user
     .edit-user = Edit user
