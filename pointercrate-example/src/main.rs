@@ -59,7 +59,7 @@ impl GeolocationProvider for IpWhoIsGeolocationProvider {
 
         let remote_ip: IpAddr = req.guard().await.succeeded()?;
 
-        let resp = reqwest::get(format!("https://ipwho.is/{}", remote_ip)).await.ok()?;
+        let resp = reqwest::get(format!("https://ipwho.is{}", remote_ip)).await.ok()?;
 
         let data: IpWhoIsResponse = resp.json().await.ok()?;
 
@@ -114,10 +114,7 @@ async fn rocket() -> _ {
     let rocket = pointercrate_demonlist_api::setup(rocket);
 
     let rocket = pointercrate_user_api::setup(rocket);
-    
-    let rocket = pointercrate_demonlist_pages::setup(rocket);
-    
-    let rocket = pointercrate_user_pages::setup(rocket);
+
     rocket
         .mount("/static/core", FileServer::new("pointercrate-core-pages/static"))
         .mount("/static/demonlist", FileServer::new("pointercrate-demonlist-pages/static"))
