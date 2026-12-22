@@ -331,3 +331,24 @@ div[class*="selection"] li {
 .selection-list li b {
     color: inherit !important;
 }
+
+.stats-viewer a,
+.viewer a,
+.stats-viewer p,
+.stats-viewer span,
+.stats-viewer li,
+.stats-viewer td,
+.stats-viewer th,
+#stats-viewer a,
+.panel a {
+  color: #e0e0e0 !important;
+}
+
+
+.stats-viewer a:hover,
+.viewer a:hover,
+#stats-viewer a:hover,
+.panel a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
